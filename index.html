@@ -24,6 +24,8 @@
   .links a:hover { background:var(--accent); color:var(--bg); }
   figure { margin:1.6em 0; }
   img { width:100%; height:auto; border-radius:6px; display:block; background:#fff; }
+  figure.narrow img { max-width:600px; margin:0 auto; }
+  figure.narrow figcaption { text-align:center; }
   figcaption { color:var(--muted); font-size:.9rem; margin-top:.5em; }
   .row { display:grid; grid-template-columns:1fr 1.3fr; gap:24px; align-items:center; }
   @media (max-width:640px) { .row { grid-template-columns:1fr; } }
@@ -47,17 +49,32 @@
     <a href="#citation">BibTeX</a>
   </nav>
 
-  <figure>
-    <img src="assets/room.jpg" alt="Illustration of a clinic room in which microphones and cameras sense the visit, ATLAS decides what is still open, and a display shows the clinician live feedback.">
-    <figcaption>The clinic room as a robot: the room senses the conversation, ATLAS decides what still needs attention, and a display acts by showing it to the clinician.</figcaption>
+  <h2>Motivation</h2>
+  <p>Ambient AI scribes already listen to visits, but they write the <strong>note after the visit</strong>. Ambient AI should notice <strong>what still needs attention</strong> during the visit, not wait to be asked.</p>
+  <figure class="narrow">
+    <img src="assets/motivation.jpg" alt="Paper Figure 1a: current technology writes a note after the visit; agenda tracking gives live feedback during the visit.">
+    <figcaption>Figure 1a from the paper: from the after-visit note to live agenda tracking.</figcaption>
   </figure>
 
-  <h2>Motivation</h2>
-  <p>Ambient AI scribes write the note after the visit. During the visit, concerns are raised, revisited and sometimes dropped, and a patient's question can go unanswered without either party noticing. In our data, patient questions are <strong>5.5 times</strong> as likely as physician questions to go unanswered within four utterances (7.1% vs 1.3%), yet 10 of those 14 were answered later in the visit. A useful system therefore has to judge when a question is truly still open, not raise an alert at once.</p>
+  <h2>The clinic room as a robot</h2>
   <figure>
-    <img src="assets/motivation.jpg" alt="Paper Figure 1a: a live agenda that tracks patient concerns during the visit.">
-    <figcaption>Figure 1a from the paper: tracking the agenda during the visit rather than summarizing it afterwards.</figcaption>
+    <img src="assets/room.jpg" alt="Illustration of a clinic room in which a microphone and camera sense the visit, ATLAS on an edge device decides what is still open, and a tablet shows the clinician live feedback.">
+    <figcaption>Sensors, a controller (ATLAS) and a display act as one robot.</figcaption>
   </figure>
+  <p>Here, <strong>finding the problem is the task</strong>: the room must notice what is still open. That breaks down into three questions:</p>
+  <ul>
+    <li><strong>What needs attention?</strong> Open and update agendas as the visit unfolds (C1, C2).</li>
+    <li><strong>Was it really answered?</strong> Link each question to its answer utterance, or abstain (C2q).</li>
+    <li><strong>What is worth the cost?</strong> Call the LLM verifier only when uncertain, and keep the context bounded (C3).</li>
+  </ul>
+
+  <h2>Problem</h2>
+  <p>Patient questions are <strong>5.5 times as likely</strong> as physician questions to go unanswered within four utterances (7.1% vs 1.3%).</p>
+  <figure class="narrow">
+    <img src="assets/problem.png" alt="Paper Figure 1b: 88.3% of patient questions and 97.4% of physician questions are answered in the next utterance; 7.1% of patient questions (14 of 197) and 1.3% of physician questions (29 of 2,261) remain unanswered within four utterances.">
+    <figcaption>Figure 1b from the paper: response-time asymmetry between patient and physician questions.</figcaption>
+  </figure>
+  <p>Yet <strong>10 of those 14</strong> patient questions were answered later in the visit, so the system must judge when a question is truly open, not alert at once.</p>
 
   <h2>Abstract</h2>
   <p>Clinical conversations contain multiple concerns and questions that emerge, recur, and may remain unresolved. We introduce ATLAS (Agenda Tracking and Linking through Adaptive Selection), a streaming framework that updates a structured agenda state from each utterance under bounded context. ATLAS extracts typed events, associates them with dynamic agendas, links open questions to exact answer utterances or abstains, and derives whether each agenda is unaddressed, addressed, or fully addressed. A confidence router accepts high-confidence NLI candidates, rejects low-confidence ones, and sends only uncertain cases to an LLM verifier. On held-out conversations, confidence routing reduces verifier calls by about 83% at exact-link accuracy comparable to calling the verifier on every candidate, and the result holds on the test conversations that model selection never touched. Controlled synthetic conversations augment sparse agenda and unanswered-question patterns. A learned bounded context buffer matches unbounded retention at a small fraction of the tokens. These are component results on expert-created, role-played dialogues, and reliable end-to-end agenda tracking is not yet established.</p>
@@ -67,11 +84,6 @@
     <img src="assets/overview.png" alt="ATLAS overview: event extraction (C1), agenda association (C2), answer linking and abstention (C2q), and context selection (C3) under a token budget.">
     <figcaption>ATLAS overview. From each utterance, C1 extracts typed events, C2 associates them with agendas, and C2q links open questions to their answer utterances or abstains. C3 selects what stays in the bounded working context.</figcaption>
   </figure>
-  <ul>
-    <li><strong>What needs attention?</strong> Open and update agendas as the visit unfolds (C1, C2).</li>
-    <li><strong>Was it really answered?</strong> Link each question to its answer utterance, or abstain (C2q).</li>
-    <li><strong>What is worth the cost?</strong> Call the LLM verifier only when uncertain, and keep the context bounded (C3).</li>
-  </ul>
 
   <h2>Key results</h2>
   <ul>
