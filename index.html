@@ -73,6 +73,17 @@
     <li><strong>What is worth the cost?</strong> Call the LLM verifier only when uncertain, and keep the context bounded (C3).</li>
   </ul>
 
+  <h2>Key results</h2>
+  <ul>
+    <li><strong>83% fewer verifier calls.</strong> On the 120 test visits that model selection never used, confidence routing reaches 77.5% (patient) and 81.2% (physician) exact answer-link accuracy with 234 verifier calls, against 1,350 when the verifier checks every candidate.</li>
+    <li><strong>Large LLMs alone over-answer.</strong> When the true answer utterance is removed from the window, GPT-5.5 and Claude Opus 4.8 still pick another reply as the answer in 16–19% of physician windows. This is a sensitivity test whose altered windows were not re-annotated, but it is why ATLAS sends only uncertain cases to a verifier and allows it to abstain.</li>
+    <li><strong>Zero-shot prompting is not enough to extract events.</strong> Seven-class macro-F1 rises from 0.212 zero-shot to 0.717 after fine-tuning with synthetic augmentation.</li>
+    <li><strong>Agenda linking is accurate given the right events.</strong> Fed the reference events, C2 links child events to the correct agenda 89.6% of the time (4,190 events).</li>
+    <li><strong>Bounded context.</strong> A learned 64-token buffer keeps 54.8 tokens on average against 413.5 with no eviction, with similar summary similarity (0.678 vs 0.683) and higher agenda completeness (51.9% vs 47.9%).</li>
+    <li><strong>Where errors come from.</strong> With the real extractor, 81–84% of status errors trace back to agenda openings that were missed, so opening recall is the next thing to improve.</li>
+  </ul>
+  <p class="note">All results are on expert-created, role-played dialogues (ACI-BENCH). Reliable end-to-end tracking on real visits is not yet established.</p>
+
   <h2>ATLAS Live</h2>
   <div class="row">
     <img src="assets/demo.jpg" alt="ATLAS Live running on an edge device with a USB microphone and a monitor showing the agenda, open questions and context buffer.">
