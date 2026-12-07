@@ -13,10 +13,11 @@ To preview locally: `python3 -m http.server` and open http://localhost:8000.
 | What | License |
 |---|---|
 | Page source (`index.html`) | [MIT](LICENSE) |
-| Page text, figures, ATLAS Live photo and poster (`assets/*.jpg`, `assets/*.png`, `assets/atlas-poster.pdf`) | [CC BY 4.0](LICENSE-CONTENT.txt) |
+| Page text, figures, ATLAS Live photo, interface screenshot and poster (`assets/*.jpg`, `assets/*.png`, `assets/atlas-poster.pdf`) | [CC BY 4.0](LICENSE-CONTENT.txt) |
+| Hongik University, KETI and TRIA Lab logos (`assets/logos/`) | Not licensed; trademarks of their owners |
 | Paper PDF (`assets/atlas-genai4health-2026.pdf`) | © 2026 the authors, all rights reserved; shared as the authors' version |
 
-The Hongik University, KETI and TRIA Lab names and logos (including those on the poster) are not covered by these licenses.
+The Hongik University, KETI and TRIA Lab names and logos (in `assets/logos/` and on the poster) are not covered by these licenses.
 
 Please cite:
 
