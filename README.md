@@ -3,7 +3,8 @@
 Project page for **ATLAS: Agenda Tracking and Linking through Adaptive Selection for Streaming Clinical Dialogues under Bounded Context** (GenAI for Health Workshop @ NeurIPS 2026).
 
 - Page: `index.html` (one static file, no build step), served by GitHub Pages from `main`.
-- Paper: [`assets/atlas-genai4health-2026.pdf`](assets/atlas-genai4health-2026.pdf) · OpenReview: https://openreview.net/forum?id=BI7f7H4q9A
+- Paper: [`assets/atlas-genai4health-2026.pdf`](assets/atlas-genai4health-2026.pdf) · arXiv: https://arxiv.org/abs/2612.16521 · OpenReview: https://openreview.net/forum?id=BI7f7H4q9A
+- Code: coming soon
 - Poster: [`assets/atlas-poster.pdf`](assets/atlas-poster.pdf)
 
 To preview locally: `python3 -m http.server` and open http://localhost:8000.
